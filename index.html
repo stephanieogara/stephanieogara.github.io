@@ -1,588 +1,546 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stephanie O’Gara</title>
 <meta name="description" content="Stephanie O’Gara works at the intersection of emerging tech and company creation.">
-<script src="./support.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:only light}
+*{box-sizing:border-box}
+html{background:#F1EFE9;overscroll-behavior-y:none}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:#F1EFE9;color:#1C1A13;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
+a{color:#0A4FB8;text-decoration:none}
+a:hover{color:#073F91}
+::selection{background:#0A58C7;color:#F1EFE9}
+input[type=range]{-webkit-appearance:none;appearance:none;height:22px;padding:8px 0;background-clip:content-box;background-repeat:no-repeat;border-radius:3px;outline:none;touch-action:none}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#17160F;border:none;box-shadow:0 0 0 2px #F1EFE9;cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#17160F;border:none;box-shadow:0 0 0 2px #F1EFE9;cursor:pointer}
+input[type=range]:focus-visible{outline:2px solid #0A4FB8;outline-offset:2px}
+
+#root{font-family:'IBM Plex Mono',monospace;background:#F1EFE9;min-height:100vh;overflow-x:hidden}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px clamp(16px,4vw,40px);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#17160F;background:rgba(241,239,233,0);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(23,22,15,0);transition:background .35s ease,color .35s ease,border-color .35s ease}
+nav a{transition:color .35s ease}
+nav .brand{flex:0 1 auto;min-width:0;font-size:clamp(11.5px,3.1vw,13.5px);letter-spacing:.09em;white-space:nowrap;color:#17160F}
+nav .links{flex:0 1 auto;min-width:0;display:flex;gap:clamp(9px,2.5vw,28px);font-size:clamp(10.5px,2.7vw,12px);white-space:nowrap}
+nav .links a{color:#2A2820}
+nav.scrolled{color:#EAF2FC;background:rgba(10,88,199,.95);border-bottom-color:rgba(7,63,145,.3)}
+nav.scrolled .brand{color:#EAF2FC}
+nav.scrolled .links a{color:#CFE0F6}
+
+/* hero */
+#top{position:relative;min-height:100svh;display:flex;flex-direction:column;gap:4px;padding:clamp(74px,10vh,96px) clamp(16px,4vw,40px) clamp(24px,4vh,44px);overflow:hidden}
+.vesselwrap{flex:1 1 auto;min-height:min(62vh,640px);display:flex;flex-direction:column;gap:9px}
+.vessel{flex:1;min-height:min(50vh,420px);position:relative}
+.vessel canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;pointer-events:none;padding:clamp(16px,3.5%,34px)}
+.overlay .row{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between}
+.hi{font-family:'Archivo',sans-serif;font-weight:700;font-size:clamp(30px,5.6vw,78px);line-height:.94;letter-spacing:-.035em;color:#F4F8FA;text-shadow:0 2px 26px rgba(7,8,11,.86);margin:0}
+.hint{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#D4DEE6;background:rgba(7,8,11,.72);padding:7px 12px;border:1px solid rgba(233,238,241,.18);transition:opacity .8s ease}
+.hint.gone{opacity:0}
+.cap{margin:0;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4E4C41}
+.cap .narrow-only{display:none}
+.controls{position:relative;display:flex;flex-wrap:wrap;gap:clamp(16px,4vw,56px);align-items:flex-start;justify-content:flex-end}
+.controls .col{flex:1 1 300px;min-width:0;max-width:420px;display:flex;flex-direction:column;gap:2px}
+.controls label{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#4E4C41}
+.controls label .name{flex:0 0 88px;white-space:nowrap}
+.controls label input{flex:1 1 150px;min-width:140px}
+.controls label .val{flex:0 0 82px;text-align:right;white-space:nowrap}
+
+section{position:relative;z-index:2;border-top:1px solid rgba(23,22,15,.17)}
+
+/* intro */
+#intro{background:#F1EFE9;padding:clamp(52px,11vh,120px) clamp(16px,4vw,40px)}
+.wrap{max-width:1440px;margin:0 auto}
+#intro .wrap{display:flex;flex-wrap:wrap;gap:clamp(24px,5vw,72px);align-items:center}
+.portrait{flex:1 1 260px;min-width:0;max-width:min(320px,52vw);position:relative;aspect-ratio:1/1;border:1px solid rgba(23,22,15,.2);background:#E4E0D6}
+.portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.introtxt{flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:clamp(16px,2.5vh,26px);align-items:flex-start}
+.introtxt p{margin:0;font-family:'Archivo',sans-serif;font-weight:500;font-size:clamp(22px,3.4vw,46px);line-height:1.2;letter-spacing:-.026em;color:#17160F;max-width:28ch;text-wrap:pretty}
+.introtxt a{font-size:13.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:#0A4FB8;word-break:break-word}
+
+/* work */
+#work{background:#F1EFE9;padding:0 clamp(16px,4vw,40px) clamp(40px,8vh,90px)}
+article{border-top:1px solid rgba(23,22,15,.17);padding:clamp(30px,5vh,58px) 0;display:flex;flex-wrap:wrap;gap:clamp(14px,4vw,64px);align-items:flex-start}
+.js article.rvl{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js article.rvl.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js article.rvl{opacity:1;transform:none;transition:none}}
+.meta{flex:1 1 110px;display:flex;flex-direction:column;gap:10px;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#6A6759}
+.main{flex:999 1 320px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.top{display:flex;flex-wrap:wrap;gap:clamp(16px,2.5vw,30px);align-items:flex-start}
+.txt{flex:999 1 320px;min-width:0;display:flex;flex-direction:column;gap:14px}
+.txt h2{margin:0;font-family:'Archivo',sans-serif;font-weight:700;font-size:clamp(28px,4.4vw,62px);line-height:.98;letter-spacing:-.035em;color:#17160F}
+.role{font-size:13.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:#0A4FB8}
+.role .short{display:none}
+.txt p{margin:0;font-family:'Source Serif 4',serif;font-size:clamp(15.5px,1.45vw,18px);line-height:1.6;color:#3C3A2E;text-wrap:pretty}
+figure{margin:0}
+.side{flex:0 1 auto;max-width:100%;display:flex;flex-direction:column;gap:9px}
+.frame{position:relative;border:1px solid rgba(233,238,241,.18);background:#E4E0D6}
+.frame video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block}
+.frame .ph{position:absolute;inset:0;background-size:cover;background-position:center}
+figcaption{font-size:12.5px;letter-spacing:.11em;text-transform:uppercase;color:#6A6759}
+.figs{margin:12px auto 0;display:flex;flex-wrap:wrap;justify-content:center;gap:18px;max-width:1000px;align-items:start}
+.fig{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:9px;flex:1 1 280px}
+.projs{margin-top:14px;display:flex;flex-direction:column;gap:2px}
+.projlabel{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6A6759;padding-bottom:12px}
+.proj{border-top:1px solid rgba(23,22,15,.13);padding:18px 0;display:grid;grid-template-columns:52px minmax(0,1fr);gap:clamp(10px,2vw,28px)}
+.tag{font-size:13.5px;font-weight:500;letter-spacing:.08em;color:#0A4FB8}
+.projbody{display:flex;flex-direction:column;gap:8px;min-width:0}
+.projbody h3{margin:0;font-family:'Archivo',sans-serif;font-weight:700;font-size:clamp(15px,1.5vw,19px);line-height:1.25;letter-spacing:-.01em;color:#1C1A13}
+.projbody p{margin:0;font-family:'Source Serif 4',serif;font-size:15.5px;line-height:1.6;color:#4E4C41;text-wrap:pretty}
+
+/* publications */
+#writing{background:#E9E6DE;padding:clamp(56px,11vh,110px) clamp(16px,4vw,40px)}
+#writing .wrap{display:flex;flex-wrap:wrap;gap:clamp(20px,5vw,72px);align-items:flex-start}
+#writing .title{flex:1 1 230px;min-width:0;position:sticky;top:64px;font-family:'Archivo',sans-serif;font-weight:700;font-size:clamp(24px,3.4vw,44px);line-height:.98;letter-spacing:-.03em;color:#17160F;margin:0}
+.publist{flex:999 1 420px;min-width:0;display:flex;flex-direction:column;border-top:1px solid rgba(23,22,15,.24)}
+.pub{border-bottom:1px solid rgba(23,22,15,.15);padding:clamp(20px,3vh,30px) 0;display:flex;flex-direction:column;gap:9px;color:#1C1A13}
+a.pub:hover{background:rgba(10,88,199,.07);color:#1C1A13}
+.pt{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:clamp(14px,1.35vw,17px);line-height:1.42;text-wrap:pretty}
+.pv{font-size:12.5px;line-height:1.6;color:#6A6759}
+
+/* contact */
+#contact{background:#F1EFE9;padding:clamp(60px,13vh,140px) clamp(16px,4vw,40px) clamp(28px,5vh,48px)}
+#contact .wrap{display:flex;flex-direction:column;gap:clamp(28px,6vh,60px)}
+#contact h2{margin:0;font-family:'Archivo',sans-serif;font-weight:700;font-size:clamp(30px,5.6vw,78px);line-height:.94;letter-spacing:-.035em;color:#17160F;max-width:22ch;text-wrap:balance}
+.links2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:clamp(16px,4vw,48px);border-top:1px solid rgba(23,22,15,.17);padding-top:22px}
+.links2 a{font-family:'Archivo',sans-serif;font-weight:500;font-size:clamp(16px,2vw,24px);letter-spacing:-.01em;color:#0A4FB8}
+
+@media (max-width:680px){
+  .meta{flex-basis:100%;flex-direction:row;gap:14px}
+  .role .long{display:none}
+  .role .short{display:inline}
+  .cap .wide-only{display:none}
+  .cap .narrow-only{display:inline}
+  #contact{padding-top:clamp(34px,6vh,60px)}
+}
+</style>
+<script>document.documentElement.className+=' js'</script>
 </head>
 <body>
-<x-dc>
-<helmet>
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="" />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <script src="./image-slot.js"></script>
-  <style>
-    :root{color-scheme:only light}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;overscroll-behavior-y:none;background:#F1EFE9}
-    body{margin:0;background:#F1EFE9;color:#1C1A13;-webkit-font-smoothing:antialiased;overscroll-behavior-y:none}
-    a{color:#0A4FB8;text-decoration:none}
-    a:hover{color:#073F91}
-    ::selection{background:#0A58C7;color:#F1EFE9}
-    input[type=range]{-webkit-appearance:none;appearance:none;height:22px;padding:8px 0;background-clip:content-box;background-repeat:no-repeat;border-radius:3px;outline:none;touch-action:none}
-    input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#17160F;border:none;box-shadow:0 0 0 2px #F1EFE9;cursor:pointer}
-    input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#17160F;border:none;box-shadow:0 0 0 2px #F1EFE9;cursor:pointer}
-  </style>
-</helmet>
+<div id="root">
 
-<div ref="{{ rootRef }}" style="font-family:'IBM Plex Mono',monospace;background:#F1EFE9;min-height:100vh;overflow-x:hidden">
+<nav id="nav">
+  <a class="brand" href="#top">Stephanie O’Gara</a>
+  <div class="links">
+    <a href="#work">Work</a>
+    <a href="#writing">Publications</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
 
-  <nav style="position:fixed;top:0;left:0;right:0;z-index:30;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px clamp(16px,4vw,40px);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:{{ navInk }};background:{{ navBg }};backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid {{ navRule }};transition:background .35s ease,color .35s ease,border-color .35s ease">
-    <a href="#top" style="flex:0 1 auto;min-width:0;font-size:clamp(11.5px,3.1vw,13.5px);letter-spacing:.09em;white-space:nowrap;color:{{ navInk }};transition:color .35s ease">Stephanie O’Gara</a>
-    <div style="flex:0 1 auto;min-width:0;display:flex;gap:clamp(9px,2.5vw,28px);font-size:clamp(10.5px,2.7vw,12px);white-space:nowrap">
-      <a href="#work" style="color:{{ navLink }};transition:color .35s ease">Work</a>
-      <a href="#writing" style="color:{{ navLink }};transition:color .35s ease">Publications</a>
-      <a href="#contact" style="color:{{ navLink }};transition:color .35s ease">Contact</a>
-    </div>
-  </nav>
-
-  <header id="top" style="position:relative;min-height:100svh;display:flex;flex-direction:column;gap:4px;padding:clamp(74px,10vh,96px) clamp(16px,4vw,40px) clamp(24px,4vh,44px);overflow:hidden">
-    <div style="flex:1 1 auto;order:0;min-height:min(62vh,640px);display:flex;flex-direction:column;gap:9px">
-      <div style="flex:1;min-height:min(50vh,420px);position:relative">
-        <canvas ref="{{ canvasRef }}" style="position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y"></canvas>
-        <div style="position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:14px;pointer-events:none;padding:clamp(16px,3.5%,34px)">
-          <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;justify-content:space-between">
-            <div style="font-family:'Archivo',sans-serif;font-weight:700;font-size:clamp(30px,5.6vw,78px);line-height:.94;letter-spacing:-.035em;color:#F4F8FA;text-shadow:0 2px 26px rgba(7,8,11,.86)">Hi, I&#8217;m Stephanie</div>
-            <span style="font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#D4DEE6;background:rgba(7,8,11,.72);padding:7px 12px;border:1px solid rgba(233,238,241,.18);opacity:{{ hintOpacity }};transition:opacity .8s ease">{{ hintText }}</span>
-          </div>
+<header id="top">
+  <div class="vesselwrap">
+    <div class="vessel">
+      <canvas id="field" role="img" aria-label="Interactive illustration of buoyancy-driven flow in a closed vessel"></canvas>
+      <div class="overlay">
+        <div class="row">
+          <h1 class="hi">Hi, I’m Stephanie</h1>
+          <span class="hint" id="hint">Drag across the fluid to add heat</span>
         </div>
       </div>
     </div>
-    <p style="margin:0;order:{{ capOrder }};padding-top:{{ capPad }};font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#4E4C41">{{ capText }}</p>
-    <div style="position:relative;order:2;display:flex;flex-direction:column">
-      <div style="display:flex;flex-wrap:wrap;gap:clamp(16px,4vw,56px);align-items:flex-start;justify-content:flex-end">
-        <div style="flex:1 1 300px;min-width:0;max-width:420px;display:flex;flex-direction:column;gap:2px">
-          <label style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#4E4C41">
-            <span style="flex:0 0 88px;white-space:nowrap">Source</span>
-            <input type="range" min="-1" max="1" step="0.02" value="{{ src }}" onChange="{{ onSrc }}" onInput="{{ onSrc }}" style="flex:1 1 150px;min-width:140px;background:linear-gradient(90deg,#0A58C7 0%,#A8A496 50%,#C64A1A 100%)" />
-            <span style="flex:0 0 82px;text-align:right;white-space:nowrap;color:{{ srcColor }}">{{ srcLabel }}</span>
-          </label>
-          <label style="display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:#4E4C41">
-            <span style="flex:0 0 88px;white-space:nowrap">Viscosity</span>
-            <input type="range" min="0" max="0.4" step="0.005" value="{{ visc }}" onChange="{{ onVisc }}" onInput="{{ onVisc }}" style="flex:1 1 150px;min-width:140px;background:linear-gradient(90deg,#A8A496 0%,#4E4C41 100%)" />
-            <span style="flex:0 0 82px;text-align:right;white-space:nowrap">{{ viscLabel }}</span>
-          </label>
-        </div>
-      </div>
+  </div>
+  <p class="cap"><span class="wide-only">An illustration of buoyancy-driven flow in a closed vessel. Not research data.</span><span class="narrow-only">An illustration of buoyancy-driven flow.</span></p>
+  <div class="controls">
+    <div class="col">
+      <label>
+        <span class="name">Source</span>
+        <input type="range" id="src" min="-1" max="1" step="0.02" value="1" style="background:linear-gradient(90deg,#0A58C7 0%,#A8A496 50%,#C64A1A 100%)">
+        <span class="val" id="srcLabel" style="color:#9C3810">Heat</span>
+      </label>
+      <label>
+        <span class="name">Viscosity</span>
+        <input type="range" id="visc" min="0" max="0.4" step="0.005" value="0.12" style="background:linear-gradient(90deg,#A8A496 0%,#4E4C41 100%)">
+        <span class="val" id="viscLabel">Like water</span>
+      </label>
     </div>
-  </header>
+  </div>
+</header>
 
-  <section id="intro" style="position:relative;z-index:2;background:#F1EFE9;border-top:1px solid rgba(23,22,15,.17);padding:clamp(52px,11vh,120px) clamp(16px,4vw,40px)">
-    <div style="max-width:1440px;margin:0 auto;display:flex;flex-wrap:wrap;gap:clamp(24px,5vw,72px);align-items:center">
-      <div style="flex:1 1 260px;min-width:0;max-width:min(320px,52vw);position:relative;aspect-ratio:1/1;border:1px solid rgba(23,22,15,.2);background:#E4E0D6">
-        <img src="./portrait.jpg" alt="Stephanie O’Gara" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block" />
-      </div>
-      <div style="flex:1 1 380px;min-width:0;display:flex;flex-direction:column;gap:clamp(16px,2.5vh,26px);align-items:flex-start">
-        <p style="margin:0;font-family:'Archivo',sans-serif;font-weight:500;font-size:clamp(22px,3.4vw,46px);line-height:1.2;letter-spacing:-.026em;color:#17160F;max-width:28ch;text-wrap:pretty">I work at the intersection of emerging tech and company creation, currently exploring where physics meets AI.</p>
-        <a href="mailto:stephanieogara1@gmail.com" style="font-size:13.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:#0A4FB8;word-break:break-word">stephanieogara1@gmail.com</a>
-      </div>
+<section id="intro">
+  <div class="wrap">
+    <div class="portrait"><img src="./portrait.jpg" alt="Stephanie O’Gara"></div>
+    <div class="introtxt">
+      <p>I work at the intersection of emerging tech and company creation, currently exploring where physics meets AI.</p>
+      <a href="mailto:stephanieogara1@gmail.com">stephanieogara1@gmail.com</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="work" style="position:relative;z-index:2;background:#F1EFE9;border-top:1px solid rgba(23,22,15,.17);padding:0 clamp(16px,4vw,40px) clamp(40px,8vh,90px)">
-    <div style="max-width:1440px;margin:0 auto">
-      <sc-for list="{{ roles }}" as="r" hint-placeholder-count="3">
-        <article class="rvl" style="border-top:1px solid rgba(23,22,15,.17);padding:clamp(30px,5vh,58px) 0;display:flex;flex-wrap:wrap;gap:clamp(14px,4vw,64px);align-items:flex-start;opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)">
-          <div style="flex:1 1 {{ r.metaBasis }};display:flex;flex-direction:{{ r.metaDir }};gap:{{ r.metaGap }};font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:#6A6759">
-            <span>{{ r.period }}</span>
-            <span style="color:#6A6759">{{ r.place }}</span>
-          </div>
-          <div style="flex:999 1 320px;min-width:0;display:flex;flex-direction:column;gap:14px">
-            <div style="display:flex;flex-wrap:wrap;gap:clamp(16px,2.5vw,30px);align-items:flex-start">
-              <div style="flex:999 1 320px;min-width:0;display:flex;flex-direction:column;gap:14px">
-                <h2 style="margin:0;font-family:'Archivo',sans-serif;font-weight:700;font-size:clamp(28px,4.4vw,62px);line-height:.98;letter-spacing:-.035em;color:#17160F">{{ r.org }}</h2>
-                <div style="font-size:13.5px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:#0A4FB8">{{ r.role }}</div>
-                <p style="margin:0;font-family:'Source Serif 4',serif;font-size:clamp(15.5px,1.45vw,18px);line-height:1.6;color:#3C3A2E;text-wrap:pretty">{{ r.body }}</p>
-              </div>
-              <sc-if value="{{ r.hasFiguresRight }}" hint-placeholder-val="{{ false }}">
-                <figure style="margin:0;flex:0 1 auto;width:{{ r.rightW }};max-width:100%;display:flex;flex-direction:column;gap:9px">
-                  <div style="position:relative;aspect-ratio:{{ r.rightRatio }};border:1px solid rgba(233,238,241,.18);background:#E4E0D6">
-                    <div role="img" aria-label="{{ r.rightAlt }}" style="position:absolute;inset:0;background-image:{{ r.rightBg }};background-size:cover;background-position:center"></div>
-                  </div>
-                  <figcaption style="font-size:12.5px;letter-spacing:.11em;text-transform:uppercase;color:#6A6759">{{ r.rightCap }}</figcaption>
-                </figure>
-              </sc-if>
-            </div>
+<section id="work">
+  <div class="wrap">
+<article class="rvl">
+<div class="meta"><span>2026 to present</span><span>Cambridge, MA</span></div>
+<div class="main"><div class="top"><div class="txt"><h2>Flagship Pioneering</h2><div class="role">Associate, Origination</div><p>Drawing on my background as an engineer and researcher, I originate and build new companies at the intersection of AI and physics. My work spans every part of company creation, from the first idea through scientific and commercial strategy, operations, and hiring the early team.</p></div></div></div>
+</article>
+<article class="rvl">
+<div class="meta"><span>2020 to 2025</span><span>Pasadena, CA</span></div>
+<div class="main"><div class="top"><div class="txt"><h2>Caltech</h2><div class="role"><span class="long">Ph.D., Mechanical Engineering · National Science Foundation Graduate Research Fellow</span><span class="short">Ph.D., Mechanical Engineering · NSF Fellow</span></div><p>During my PhD, I investigated a new drug delivery technique using fluid dynamics, heat transfer, and physics-informed machine learning. Periodic injections in the eye are the cornerstone treatment for several vision-threatening diseases, including wet age-related macular degeneration and diabetic retinopathy. However, effectiveness varies, and patients often continue to lose their vision. One likely cause for poor treatment outcomes is inefficient delivery: the drug has a limited half-life and may not reach its target in time. I asked whether gentle heating could create a buoyancy differential that moves medicine through the eye more quickly.</p></div></div><div class="figs"><figure class="fig" style="max-width:340px"><div class="frame" style="aspect-ratio:1/1"><video src="./caltech-pathlines.mp4" autoplay loop muted controls playsinline></video></div><figcaption>Two-dimensional particle pathlines, overlaid experiment images</figcaption></figure><figure class="fig" style="max-width:453px"><div class="frame" style="aspect-ratio:4/3"><video src="./caltech-pathlines-3d.mp4" autoplay loop muted controls playsinline></video></div><figcaption>Three-dimensional particle pathlines calculated from experimental data</figcaption></figure></div><div class="projs"><div class="projlabel">THREE PARTS OF THE THESIS</div><div class="proj"><span class="tag">1</span><div class="projbody"><h3>An optically matched eye model</h3><p>Accurate quantitative measurements of fluid motion first required an eye model that could be imaged with minimal distortion. I ran an optical distortion study to identify a vitreous substitute matching both the viscosity of the human vitreous and the refractive index of the model.</p></div></div><div class="proj"><span class="tag">2</span><div class="projbody"><h3>Measuring how heat moves fluid inside the eye</h3><p>Using that model, I mapped how gentle heating sets fluid in motion. I ran volumetric three-dimensional flow measurement experiments to see how different heating parameters change the flow, and used Lagrangian particle tracking to understand how a drug could be directed toward its target.</p></div></div><div class="proj"><span class="tag">3</span><div class="projbody"><h3>A physics-informed model to predict the flow</h3><p>Volumetric three-component fluid measurement experiments demand minimal optical distortion, precise camera calibration, and heavy computation. To reduce that burden, I developed a physics-informed neural network constrained by conservation of mass and momentum and the boundary conditions, so a volumetric flow field can be predicted from planar measurements alone.</p></div></div></div></div>
+</article>
+<article class="rvl">
+<div class="meta"><span>2021 to 2024</span><span>Pasadena, CA</span></div>
+<div class="main"><div class="top"><div class="txt"><h2>Caltech Seed Fund</h2><div class="role">Entrepreneurship Intern, Office of Technology Transfer</div><p>Working with the Caltech Seed Fund and Office of Technology Transfer, I evaluated the commercial potential of my own research. I assessed technical and market viability through interviews with clinicians, investors, and industry leaders to determine which technologies had a credible path to patients. My business plan for the ocular drug delivery work won $10K in a campus-wide competition.</p></div></div></div>
+</article>
+<article class="rvl">
+<div class="meta"><span>2018 to 2019</span><span>New York, NY</span></div>
+<div class="main"><div class="top"><div class="txt"><h2>Konrad Group</h2><div class="role">Strategy &amp; Technology Consultant</div><p>I partnered with clients across healthcare, education, and pharmaceutical R&amp;D to shape software and product strategy, translating business objectives into defined product requirements and roadmaps. I managed projects between clients and in-house designers and developers, from scoping to delivery.</p></div></div></div>
+</article>
+<article class="rvl">
+<div class="meta"><span>2016 to 2017</span><span>Indonesia</span></div>
+<div class="main"><div class="top"><div class="txt"><h2>Fulbright</h2><div class="role">Researcher</div><p>My Fulbright was awarded for lab research in Jakarta, which fell through on arrival. I spent three months in language classes while cold-calling government officials, professors, and NGOs to find a new project. I found that no regional data existed on agricultural waste, despite its importance to Indonesia’s renewable energy targets. I moved to Lombok and collected it myself, interviewing farmers village to village, then analyzed the data, presented the findings at several universities, and submitted a report to the Indonesian government.</p></div><figure class="side" style="width:240px"><div class="frame" style="aspect-ratio:3/4"><div class="ph" role="img" aria-label="Rice harvest in Lombok" style="background-image:url('./fulbright-rice.jpg')"></div></div><figcaption>Rice harvest, Lombok</figcaption></figure></div></div>
+</article>
+<article class="rvl">
+<div class="meta"><span>2014 to 2016</span><span>New York, NY</span></div>
+<div class="main"><div class="top"><div class="txt"><h2>Columbia University</h2><div class="role">B.S., Mechanical Engineering</div><p>I earned my B.S. in Mechanical Engineering from Columbia, where I built the engineering foundation I still rely on today. I also conducted research on manufacturing solar panels to increase cell efficiency, which ignited my love of research.</p></div></div></div>
+</article>
+<article class="rvl">
+<div class="meta"><span>2012 to 2014</span><span>New London, CT</span></div>
+<div class="main"><div class="top"><div class="txt"><h2>U.S. Coast Guard Academy</h2><div class="role">Cadet</div><p>I started college as a cadet at the United States Coast Guard Academy. Early on, I learned discipline, service, and teamwork.</p></div><figure class="side" style="width:240px"><div class="frame" style="aspect-ratio:3/4"><div class="ph" role="img" aria-label="Aboard a Coast Guard cutter" style="background-image:url('./coast-guard.jpg')"></div></div><figcaption>Underway</figcaption></figure></div></div>
+</article>
+  </div>
+</section>
 
-            <sc-if value="{{ r.hasFigures }}" hint-placeholder-val="{{ false }}">
-              <div style="margin-top:12px;display:flex;flex-wrap:wrap;justify-content:center;gap:18px;max-width:1000px;align-items:start;margin-left:auto;margin-right:auto">
-                <sc-for list="{{ r.figures }}" as="f" hint-placeholder-count="0">
-                  <figure style="margin:0;min-width:0;max-width:{{ f.maxW }};display:flex;flex-direction:column;justify-content:space-between;gap:9px">
-                    <div style="position:relative;aspect-ratio:{{ f.ratio }};border:1px solid rgba(233,238,241,.18);background:#E4E0D6">
-                      <sc-if value="{{ f.isVideo }}" hint-placeholder-val="{{ false }}">
-                        <video ref="{{ videoRef }}" src="{{ f.video }}" autoPlay="{{ true }}" loop="{{ true }}" muted="{{ true }}" controls="{{ true }}" playsInline="{{ true }}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;display:block"></video>
-                      </sc-if>
-                      <sc-if value="{{ f.isPhoto }}" hint-placeholder-val="{{ false }}">
-                        <div role="img" aria-label="{{ f.alt }}" style="position:absolute;inset:0;background-image:{{ f.bgPhoto }};background-size:cover;background-position:center"></div>
-                      </sc-if>
-                      <sc-if value="{{ f.isSlot }}" hint-placeholder-val="{{ true }}">
-                        <image-slot id="{{ f.id }}" shape="rect" radius="0" fit="cover" placeholder="{{ f.ph }}" style="position:absolute;inset:0"></image-slot>
-                      </sc-if>
-                    </div>
-                    <figcaption style="font-size:12.5px;letter-spacing:.11em;text-transform:uppercase;color:#6A6759">{{ f.cap }}</figcaption>
-                  </figure>
-                </sc-for>
-              </div>
-            </sc-if>
-
-            <sc-if value="{{ r.hasProjects }}" hint-placeholder-val="{{ false }}">
-              <div style="margin-top:14px;display:flex;flex-direction:column;gap:2px">
-                <sc-if value="{{ showProjLabel }}" hint-placeholder-val="{{ true }}">
-                  <div style="font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#6A6759;padding-bottom:12px">{{ r.projectsLabel }}</div>
-                </sc-if>
-                <sc-for list="{{ r.projects }}" as="p" hint-placeholder-count="3">
-                  <div style="border-top:1px solid rgba(23,22,15,.13);padding:18px 0;display:grid;grid-template-columns:52px minmax(0,1fr);gap:clamp(10px,2vw,28px)">
-                    <span style="font-size:13.5px;font-weight:500;letter-spacing:.08em;color:#0A4FB8">{{ p.tag }}</span>
-                    <div style="display:flex;flex-direction:column;gap:8px;min-width:0">
-                      <h3 style="margin:0;font-family:'Archivo',sans-serif;font-weight:700;font-size:clamp(15px,1.5vw,19px);line-height:1.25;letter-spacing:-.01em;color:#1C1A13">{{ p.title }}</h3>
-                      <p style="margin:0;font-family:'Source Serif 4',serif;font-size:15.5px;line-height:1.6;color:#4E4C41;text-wrap:pretty">{{ p.body }}</p>
-                    </div>
-                  </div>
-                </sc-for>
-              </div>
-            </sc-if>
-          </div>
-        </article>
-      </sc-for>
+<section id="writing">
+  <div class="wrap">
+    <h2 class="title">Selected<br>publications</h2>
+    <div class="publist">
+<a class="pub" href="https://link.springer.com/article/10.1007/s00348-026-04211-4" target="_blank" rel="noopener"><span class="pt">Index Matching for Quantitative Measurements in an In-Vitro Vitreous Eye Model</span><span class="pv">Stephanie O’Gara, M. Koochesfahani, M. Gharib. Experiments in Fluids, 2026</span></a>
+<div class="pub"><span class="pt">DDPIV of Heat-Driven Convection in an In-Vitro Eye Model</span><span class="pv">78th Annual Meeting of the APS Division of Fluid Dynamics, Houston, November 24, 2025</span></div>
+<a class="pub" href="https://thesis.caltech.edu/17283/" target="_blank" rel="noopener"><span class="pt">Buoyancy-Driven Fluid Dynamics for Enhanced Ocular Drug Delivery</span><span class="pv">Stephanie O’Gara. Ph.D. Dissertation, California Institute of Technology, 2025</span></a>
+<div class="pub"><span class="pt">Development of Machine Learning Tools for Aerospace Design: Wind Tunnel Investigations on a Speed Bump Model</span><span class="pv">Humml, Oshima, Stephanie O’Gara, Rusch, Gharib, Lee, Khodadoust. AIAA SciTech Forum, 2024</span></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="writing" style="position:relative;z-index:2;background:#E9E6DE;border-top:1px solid rgba(23,22,15,.17);padding:clamp(56px,11vh,110px) clamp(16px,4vw,40px)">
-    <div style="max-width:1440px;margin:0 auto;display:flex;flex-wrap:wrap;gap:clamp(20px,5vw,72px);align-items:flex-start">
-      <div style="flex:1 1 230px;min-width:0;position:sticky;top:64px;display:flex;flex-direction:column;gap:12px">
-        <div style="font-family:'Archivo',sans-serif;font-weight:700;font-size:clamp(24px,3.4vw,44px);line-height:.98;letter-spacing:-.03em;color:#17160F">Selected<br />publications</div>
-      </div>
-      <div style="flex:999 1 420px;min-width:0;display:flex;flex-direction:column;border-top:1px solid rgba(23,22,15,.24)">
-        <sc-for list="{{ pubs }}" as="p" hint-placeholder-count="4">
-          <a href="{{ p.href }}" target="{{ p.target }}" rel="noopener" style="border-bottom:1px solid rgba(23,22,15,.15);padding:clamp(20px,3vh,30px) 0;display:flex;flex-direction:column;gap:9px;color:#1C1A13" style-hover="background:rgba(10,88,199,.07)">
-            <span style="font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:clamp(14px,1.35vw,17px);line-height:1.42;text-wrap:pretty">{{ p.title }}</span>
-            <span style="font-size:12.5px;line-height:1.6;color:#6A6759">{{ p.venue }}</span>
-          </a>
-        </sc-for>
-      </div>
+<section id="contact">
+  <div class="wrap">
+    <h2>Get in touch.</h2>
+    <div class="links2">
+      <a href="mailto:stephanieogara1@gmail.com">stephanieogara1@gmail.com</a>
+      <a href="https://www.linkedin.com/in/stephanie-ogara" target="_blank" rel="noopener">LinkedIn</a>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="contact" style="position:relative;z-index:2;background:#F1EFE9;border-top:1px solid rgba(23,22,15,.17);padding:{{ contactPadTop }} clamp(16px,4vw,40px) clamp(28px,5vh,48px)">
-    <div style="max-width:1440px;margin:0 auto;display:flex;flex-direction:column;gap:clamp(28px,6vh,60px)">
-      <div style="font-family:'Archivo',sans-serif;font-weight:700;font-size:clamp(30px,5.6vw,78px);line-height:.94;letter-spacing:-.035em;color:#17160F;max-width:22ch;text-wrap:balance">Working on something hard?<br />Get in touch.</div>
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:clamp(16px,4vw,48px);border-top:1px solid rgba(23,22,15,.17);padding-top:22px">
-        <a href="mailto:stephanieogara1@gmail.com" style="font-family:'Archivo',sans-serif;font-weight:500;font-size:clamp(16px,2vw,24px);letter-spacing:-.01em;color:#0A4FB8">stephanieogara1@gmail.com</a>
-        <a href="https://www.linkedin.com/in/stephanie-ogara" target="_blank" rel="noopener" style="font-family:'Archivo',sans-serif;font-weight:500;font-size:clamp(16px,2vw,24px);letter-spacing:-.01em;color:#0A4FB8">LinkedIn</a>
-      </div>
-    </div>
-  </section>
 </div>
 
-</x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;particleCount&quot;:{&quot;editor&quot;:&quot;int&quot;,&quot;default&quot;:1500,&quot;min&quot;:300,&quot;max&quot;:4000,&quot;step&quot;:100,&quot;tsType&quot;:&quot;number&quot;,&quot;section&quot;:&quot;Flow field&quot;},&quot;showFigures&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Layout&quot;}}">
-class Component extends DCLogic {
-  state = { roles: [], pubs: [], src: 1, visc: 0.12, touched: false, scrolled: false, isTouch: false, narrow: false };
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)');
+  var isReduced = function () { return !!(reduce && reduce.matches); };
 
-  constructor(p) {
-    super(p);
-    this.rootRef = React.createRef();
-    this.canvasRef = React.createRef();
-  }
+  /* ---------- nav colour on scroll ---------- */
+  var nav = document.getElementById('nav');
+  function onScroll() { nav.classList.toggle('scrolled', window.scrollY > 80); }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-  componentDidMount() {
-    import('./content.js').then(m => this.setState({ roles: m.roles, pubs: m.pubs }));
-    this.startField();
-    this.observe();
-    const coarse = (window.matchMedia && (window.matchMedia('(hover: none)').matches || window.matchMedia('(pointer: coarse)').matches))
-      || (navigator.maxTouchPoints || 0) > 0 || 'ontouchstart' in window;
-    if (coarse) this.setState({ isTouch: true });
-    // and fall back to the first real touch, whatever the media queries claim
-    this._onFirstTouch = () => {
-      this.setState({ isTouch: true });
-      window.removeEventListener('touchstart', this._onFirstTouch);
-    };
-    window.addEventListener('touchstart', this._onFirstTouch, { passive: true, once: true });
-    const mq = window.matchMedia('(max-width: 680px)');
-    this._onMq = () => this.setState({ narrow: mq.matches });
-    this._onMq();
-    if (mq.addEventListener) mq.addEventListener('change', this._onMq);
-    this._onScroll = () => {
-      const s = window.scrollY > 80;
-      if (s !== this.state.scrolled) this.setState({ scrolled: s });
-    };
-    window.addEventListener('scroll', this._onScroll, { passive: true });
-    this._onScroll();
-  }
-
-  componentDidUpdate() { this.observe(); }
-
-  componentWillUnmount() {
-    cancelAnimationFrame(this._raf);
-    if (this._onMove) window.removeEventListener('pointermove', this._onMove);
-    if (this._onFirst) window.removeEventListener('pointermove', this._onFirst);
-    if (this._onDown) cv.removeEventListener('pointerdown', this._onDown);
-    if (this._onUp) { window.removeEventListener('pointerup', this._onUp); window.removeEventListener('pointercancel', this._onUp); }
-    if (this._ro) this._ro.disconnect();
-    if (this._onScroll) window.removeEventListener('scroll', this._onScroll);
-    if (this._onMq) { const m = window.matchMedia('(max-width: 680px)'); if (m.removeEventListener) m.removeEventListener('change', this._onMq); }
-    if (this._onResize) window.removeEventListener('resize', this._onResize);
-  }
-
-  observe() {
-    const root = this.rootRef.current; if (!root) return;
-    const els = [...root.querySelectorAll('.rvl')].filter(e => !e.dataset.seen);
-    if (!els.length) return;
-    const io = new IntersectionObserver(es => {
-      es.forEach(e => {
+  /* ---------- reveal on scroll ---------- */
+  var rvl = Array.prototype.slice.call(document.querySelectorAll('.rvl'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
         if (!e.isIntersecting) return;
-        e.target.dataset.seen = '1';
-        requestAnimationFrame(() => { e.target.style.opacity = '1'; e.target.style.transform = 'none'; });
+        e.target.classList.add('in');
         io.unobserve(e.target);
       });
-    }, { threshold: .12, rootMargin: '0px 0px -8% 0px' });
-    els.forEach(e => io.observe(e));
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    rvl.forEach(function (el) { io.observe(el); });
+  } else {
+    rvl.forEach(function (el) { el.classList.add('in'); });
   }
 
-  startField() {
-    const cv = this.canvasRef.current; if (!cv) return;
-    const ctx = cv.getContext('2d', { alpha: false });
+  /* ---------- videos: no autoplay when Reduce Motion is on ---------- */
+  function syncVideos() {
+    document.querySelectorAll('video').forEach(function (v) {
+      if (isReduced()) { v.pause(); } else { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+    });
+  }
+  syncVideos();
+  if (reduce && reduce.addEventListener) reduce.addEventListener('change', syncVideos);
 
-    // Boussinesq convection on a staggered-free MAC-style grid:
-    // semi-Lagrangian advection, buoyancy source from the temperature
-    // field, and Jacobi pressure projection to keep the flow incompressible.
-    // The grid is derived from the vessel's HEIGHT, not its width, so a short
-    // wide desktop vessel and a tall narrow phone one both get roughly the same
-    // number of rows. Fixing the column count instead made phone cells tiny,
-    // which shrank the convection rolls and halved the tracer density.
-    const NY_TARGET = 32;
-    let NX = 80, NY = 32, w = 0, h = 0, cell = 1, ox = 0, oy = 0, innerW = 0, innerH = 0;
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    const DT = 1 / 60, BETA = 8.5, DAMP = 0.985, TDECAY = 0.9975, ITER = 18;
-    const ADV = DT * 60 * 0.16;
+  /* ---------- controls ---------- */
+  var state = { src: 1, visc: 0.12, touched: false };
+  var hint = document.getElementById('hint');
+  var srcEl = document.getElementById('src'), viscEl = document.getElementById('visc');
+  var srcLabel = document.getElementById('srcLabel'), viscLabel = document.getElementById('viscLabel');
+  var coarse = (window.matchMedia && (matchMedia('(hover: none)').matches || matchMedia('(pointer: coarse)').matches)) || (navigator.maxTouchPoints || 0) > 0 || 'ontouchstart' in window;
+  function setHint() { hint.textContent = coarse ? 'Tap the fluid to add heat' : 'Drag across the fluid to add heat'; }
+  setHint();
+  window.addEventListener('touchstart', function () { coarse = true; setHint(); }, { passive: true, once: true });
+  var activeUntil = 0;
+  function poke(ms) { activeUntil = performance.now() + (ms || 4000); }
+  function touched() { if (!state.touched) { state.touched = true; hint.classList.add('gone'); } }
 
-    let u, v, u0, v0, T, T0, p, div, us, vs, parts = [];
-    const DENSITY = Math.max(200, this.props.particleCount ?? 4200) / 2560;
-    let COUNT = 2000;
-    const ptr = { x: -1e4, y: -1e4, inside: false, px: -1e4, py: -1e4, held: false, touch: false, pulse: 0 };
+  function updSrc() {
+    state.src = parseFloat(srcEl.value);
+    var m = Math.abs(state.src);
+    srcLabel.textContent = m <= 0.04 ? 'Off' : (state.src > 0 ? 'Heat' : 'Cold');
+    srcLabel.style.color = m <= 0.04 ? '#4E4C41' : (state.src > 0 ? '#9C3810' : '#0A58C7');
+    poke();
+  }
+  function updVisc() {
+    state.visc = parseFloat(viscEl.value);
+    var pct = Math.round((state.visc / 0.4) * 100);
+    viscLabel.textContent = pct <= 20 ? 'Like water' : (pct >= 65 ? 'Like syrup' : 'Moderate');
+    poke();
+  }
+  srcEl.addEventListener('input', updSrc); srcEl.addEventListener('change', updSrc);
+  viscEl.addEventListener('input', updVisc); viscEl.addEventListener('change', updVisc);
+  updSrc(); updVisc();
 
-    const IX = (i, j) => i + j * NX;
-    const alloc = () => {
-      const n = NX * NY;
-      u = new Float32Array(n); v = new Float32Array(n);
-      u0 = new Float32Array(n); v0 = new Float32Array(n);
-      T = new Float32Array(n); T0 = new Float32Array(n);
-      p = new Float32Array(n); div = new Float32Array(n);
-      us = new Float32Array(n); vs = new Float32Array(n);
-    };
-    const seed = () => {
-      parts = Array.from({ length: COUNT }, () => ({
-        x: Math.random() * NX, y: Math.random() * NY, life: 200 + Math.random() * 600
-      }));
-    };
+  /* ---------- flow field ----------
+     Boussinesq convection: semi-Lagrangian advection, a buoyancy source from the
+     temperature field, and Jacobi pressure projection to keep the flow
+     incompressible. The grid is derived from the vessel's height so a short wide
+     desktop vessel and a tall narrow phone one get about the same number of rows. */
+  var cv = document.getElementById('field');
+  var ctx = cv.getContext('2d', { alpha: false });
+  var NY_TARGET = 32, PARTICLE_COUNT = 1500;
+  var NX = 80, NY = 32, w = 0, h = 0, cell = 1, ox = 0, oy = 0, innerW = 0, innerH = 0;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var DT = 1 / 60, BETA = 8.5, DAMP = 0.985, TDECAY = 0.9975, ITER = 18;
+  var ADV = DT * 60 * 0.16;
+  var DENSITY = Math.max(200, PARTICLE_COUNT) / 2560;
+  var COUNT = 2000;
+  var u, v, u0, v0, T, T0, p, div, us, vs, parts = [];
+  var ptr = { x: -1e4, y: -1e4, inside: false, px: -1e4, py: -1e4, held: false, touch: false, pulse: 0 };
+  var tm = 0;
 
-    const size = () => {
-      if (cv.clientWidth < 2 || cv.clientHeight < 2) return;
-      w = cv.clientWidth; h = cv.clientHeight;
-      // the fluid lives inside a closed vessel inset from the canvas edge
-      const inset = 1;
-      const availW = Math.max(40, w - inset * 2), availH = Math.max(40, h - inset * 2);
-      const rows = availW / availH < 1.6 ? NY_TARGET * 1.35 : NY_TARGET;
-      // whole-pixel cells: the fluid domain and the drawn wall then share one
-      // integer grid, so neither side of the vessel is painted over
-      cell = Math.max(4, Math.floor(availH / rows));
-      NX = Math.max(30, Math.min(112, Math.floor(availW / cell)));
-      NY = Math.max(14, Math.floor(availH / cell));
-      innerW = NX * cell;
-      innerH = NY * cell;
-      COUNT = Math.max(600, Math.min(12000, Math.round(DENSITY * NX * NY)));
-      ox = Math.floor((w - innerW) / 2);
-      oy = Math.floor((h - innerH) / 2);
-      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = '#07080B'; ctx.fillRect(0, 0, w, h);
-      alloc(); seed();
-    };
-    size();
+  function IX(i, j) { return i + j * NX; }
+  function alloc() {
+    var n = NX * NY;
+    u = new Float32Array(n); v = new Float32Array(n);
+    u0 = new Float32Array(n); v0 = new Float32Array(n);
+    T = new Float32Array(n); T0 = new Float32Array(n);
+    p = new Float32Array(n); div = new Float32Array(n);
+    us = new Float32Array(n); vs = new Float32Array(n);
+  }
+  function seed() {
+    parts = [];
+    for (var n = 0; n < COUNT; n++) parts.push({ x: Math.random() * NX, y: Math.random() * NY, life: 200 + Math.random() * 600 });
+  }
+  function size() {
+    if (cv.clientWidth < 2 || cv.clientHeight < 2) return;
+    w = cv.clientWidth; h = cv.clientHeight;
+    var inset = 1;
+    var availW = Math.max(40, w - inset * 2), availH = Math.max(40, h - inset * 2);
+    var rows = availW / availH < 1.6 ? NY_TARGET * 1.35 : NY_TARGET;
+    cell = Math.max(4, Math.floor(availH / rows));
+    NX = Math.max(30, Math.min(112, Math.floor(availW / cell)));
+    NY = Math.max(14, Math.floor(availH / cell));
+    innerW = NX * cell; innerH = NY * cell;
+    COUNT = Math.max(600, Math.min(12000, Math.round(DENSITY * NX * NY)));
+    ox = Math.floor((w - innerW) / 2); oy = Math.floor((h - innerH) / 2);
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.fillStyle = '#07080B'; ctx.fillRect(0, 0, w, h);
+    alloc(); seed();
+    poke(1500);
+  }
+  size();
+  window.addEventListener('resize', size);
+  if (typeof ResizeObserver !== 'undefined') new ResizeObserver(size).observe(cv);
 
-    this._onResize = () => size();
-    window.addEventListener('resize', this._onResize);
-    if (typeof ResizeObserver !== 'undefined') {
-      this._ro = new ResizeObserver(() => size());
-      this._ro.observe(cv);
-    }
-    this._onMove = e => {
-      const r = cv.getBoundingClientRect();
-      const sc = r.width / Math.max(w, 1);
-      const x = (e.clientX - r.left - ox * sc) / (cell * sc);
-      const y = (e.clientY - r.top - oy * sc) / (cell * sc);
-      ptr.touch = e.pointerType === 'touch';
-      const within = x >= 0 && x <= NX && y >= 0 && y <= NY;
-      ptr.inside = ptr.touch ? (within && ptr.held) : within;
-      ptr.px = ptr.x; ptr.py = ptr.y; ptr.x = x; ptr.y = y;
-    };
-    window.addEventListener('pointermove', this._onMove, { passive: true });
+  function toGrid(e) {
+    var r = cv.getBoundingClientRect();
+    var sc = r.width / Math.max(w, 1);
+    return [(e.clientX - r.left - ox * sc) / (cell * sc), (e.clientY - r.top - oy * sc) / (cell * sc)];
+  }
+  window.addEventListener('pointermove', function (e) {
+    var g = toGrid(e), x = g[0], y = g[1];
+    ptr.touch = e.pointerType === 'touch';
+    var within = x >= 0 && x <= NX && y >= 0 && y <= NY;
+    ptr.inside = ptr.touch ? (within && ptr.held) : within;
+    ptr.px = ptr.x; ptr.py = ptr.y; ptr.x = x; ptr.y = y;
+    if (ptr.inside) { touched(); poke(); }
+  }, { passive: true });
+  cv.addEventListener('pointerdown', function (e) {
+    var g = toGrid(e);
+    ptr.x = g[0]; ptr.y = g[1]; ptr.px = ptr.x; ptr.py = ptr.y;
+    ptr.inside = true; ptr.held = true; ptr.touch = e.pointerType === 'touch';
+    ptr.pulse = ptr.touch ? 3 : 0;
+    if (ptr.touch) { coarse = true; setHint(); }
+    touched(); poke();
+  }, { passive: true });
+  function up() { ptr.held = false; if (ptr.touch) ptr.inside = false; }
+  window.addEventListener('pointerup', up, { passive: true });
+  window.addEventListener('pointercancel', up, { passive: true });
 
-    this._onDown = e => {
-      if (e.target !== cv) return;
-      const r = cv.getBoundingClientRect();
-      const sc = r.width / Math.max(w, 1);
-      ptr.x = (e.clientX - r.left - ox * sc) / (cell * sc);
-      ptr.y = (e.clientY - r.top - oy * sc) / (cell * sc);
-      ptr.px = ptr.x; ptr.py = ptr.y;
-      ptr.inside = true; ptr.held = true; ptr.touch = e.pointerType === 'touch';
-      ptr.pulse = e.pointerType === 'touch' ? 3 : 0;
-      if (!this.state.touched) this.setState({ touched: true, isTouch: e.pointerType === 'touch' ? true : this.state.isTouch });
-    };
-    this._onUp = () => { ptr.held = false; if (ptr.touch) ptr.inside = false; };
-    cv.addEventListener('pointerdown', this._onDown, { passive: true });
-    window.addEventListener('pointerup', this._onUp, { passive: true });
-    window.addEventListener('pointercancel', this._onUp, { passive: true });
-
-    this._onFirst = () => {
-      if (!ptr.inside) return;
-      window.removeEventListener('pointermove', this._onFirst);
-      this.setState({ touched: true });
-    };
-    window.addEventListener('pointermove', this._onFirst, { passive: true });
-
-    const sample = (fld, x, y) => {
-      if (x < 0.5) x = 0.5; if (x > NX - 1.5) x = NX - 1.5;
-      if (y < 0.5) y = 0.5; if (y > NY - 1.5) y = NY - 1.5;
-      const i = Math.floor(x), j = Math.floor(y), s = x - i, t = y - j;
-      const a0 = fld[IX(i, j)], a1 = fld[IX(i + 1, j)];
-      const b0 = fld[IX(i, j + 1)], b1 = fld[IX(i + 1, j + 1)];
-      return (a0 * (1 - s) + a1 * s) * (1 - t) + (b0 * (1 - s) + b1 * s) * t;
-    };
-
-    const snap = () => { us.set(u); vs.set(v); };
-
-    // viscous diffusion: Jacobi sweeps on each velocity component
-    const diffuse = nu => {
-      if (nu <= 0) return;
-      const a = nu * 6;
-      const c = 1 / (1 + 4 * a);
-      for (let n = 0; n < 6; n++) {
-        u0.set(u); v0.set(v);
-        for (let j = 1; j < NY - 1; j++) for (let i = 1; i < NX - 1; i++) {
-          const k = IX(i, j);
-          u[k] = (us[k] + a * (u0[k - 1] + u0[k + 1] + u0[IX(i, j - 1)] + u0[IX(i, j + 1)])) * c;
-          v[k] = (vs[k] + a * (v0[k - 1] + v0[k + 1] + v0[IX(i, j - 1)] + v0[IX(i, j + 1)])) * c;
-        }
-      }
-    };
-
-    const advect = (src, dst, dt) => {
-      for (let j = 1; j < NY - 1; j++) for (let i = 1; i < NX - 1; i++) {
-        const k = IX(i, j);
-        dst[k] = sample(src, i - u[k] * dt, j - v[k] * dt);
-      }
-    };
-
-    const project = () => {
-      for (let j = 1; j < NY - 1; j++) for (let i = 1; i < NX - 1; i++) {
-        div[IX(i, j)] = -0.5 * (u[IX(i + 1, j)] - u[IX(i - 1, j)] + v[IX(i, j + 1)] - v[IX(i, j - 1)]);
-        p[IX(i, j)] = 0;
-      }
-      for (let n = 0; n < ITER; n++) {
-        for (let j = 1; j < NY - 1; j++) for (let i = 1; i < NX - 1; i++) {
-          p[IX(i, j)] = (div[IX(i, j)] + p[IX(i - 1, j)] + p[IX(i + 1, j)] + p[IX(i, j - 1)] + p[IX(i, j + 1)]) * 0.25;
-        }
-      }
-      for (let j = 1; j < NY - 1; j++) for (let i = 1; i < NX - 1; i++) {
-        u[IX(i, j)] -= 0.5 * (p[IX(i + 1, j)] - p[IX(i - 1, j)]);
-        v[IX(i, j)] -= 0.5 * (p[IX(i, j + 1)] - p[IX(i, j - 1)]);
-      }
-      // Free-slip vessel: the wall blocks flow THROUGH it but not ALONG it, so a
-      // plume striking the ceiling turns and runs horizontally, then down the
-      // sides. The tangential component is carried out to the wall row itself.
-      for (let j = 0; j < NY; j++) {
-        u[IX(0, j)] = 0; v[IX(0, j)] = v[IX(1, j)];
-        u[IX(NX - 1, j)] = 0; v[IX(NX - 1, j)] = v[IX(NX - 2, j)];
-      }
-      for (let i = 0; i < NX; i++) {
-        v[IX(i, 0)] = 0; u[IX(i, 0)] = u[IX(i, 1)];
-        v[IX(i, NY - 1)] = 0; u[IX(i, NY - 1)] = u[IX(i, NY - 2)];
-      }
-    };
-
-    const brush = (cx, cy, amount, radius) => {
-      const r2 = radius * radius;
-      const i0 = Math.max(1, Math.floor(cx - radius)), i1 = Math.min(NX - 2, Math.ceil(cx + radius));
-      const j0 = Math.max(1, Math.floor(cy - radius)), j1 = Math.min(NY - 2, Math.ceil(cy + radius));
-      for (let j = j0; j <= j1; j++) for (let i = i0; i <= i1; i++) {
-        const d2 = (i - cx) * (i - cx) + (j - cy) * (j - cy);
-        if (d2 > r2) continue;
-        const fall = 1 - d2 / r2;
-        const k = IX(i, j);
-        T[k] = Math.max(-1, Math.min(1, T[k] + amount * fall));
-      }
-    };
-
-    // The container starts isothermal, so there is no buoyancy and almost no
-    // motion: only a faint large-scale stirring that never fully dies out.
-    // All structure comes from heat or cold the visitor adds.
-    const stir = () => {
-      for (let j = 1; j < NY - 1; j++) for (let i = 1; i < NX - 1; i++) {
-        const k = IX(i, j), sx = i / NX, sy = j / NY;
-        u[k] += Math.sin(sy * 6.1 + tm * 0.05) * Math.cos(sx * 4.3 - tm * 0.03) * 0.0011;
-        v[k] += Math.cos(sx * 5.2 - tm * 0.04) * Math.sin(sy * 4.7 + tm * 0.035) * 0.0009;
-      }
-    };
-    let tm = 0;
-    const step = () => {
-      tm += DT;
-
-      // pointer as a heat or cold source, with the fluid dragged along by the stroke
-      const src = this.state.src ?? 1;
-      if (ptr.pulse > 0 && Math.abs(src) > 0.04) {
-        // a tap lays down a wide, strong patch over a few frames
-        brush(ptr.x, ptr.y, src * 0.18, 5);
-        ptr.pulse -= 1;
-      }
-      if ((ptr.inside || (ptr.held && ptr.touch)) && Math.abs(src) > 0.04) {
-        brush(ptr.x, ptr.y, src * (ptr.touch ? 0.09 : 0.09), ptr.touch ? 3.8 : 3.4);
-        const dx = ptr.x - ptr.px, dy = ptr.y - ptr.py;
-        if (Math.abs(dx) + Math.abs(dy) < 20) {
-          const i = Math.max(1, Math.min(NX - 2, Math.round(ptr.x)));
-          const j = Math.max(1, Math.min(NY - 2, Math.round(ptr.y)));
-          u[IX(i, j)] += dx * 0.12; v[IX(i, j)] += dy * 0.12;
-        }
-        ptr.px = ptr.x; ptr.py = ptr.y;
-      }
-
-      stir();
-
-      // buoyancy: parcels warmer than ambient accelerate upward, cooler ones sink
-      for (let j = 1; j < NY - 1; j++) for (let i = 1; i < NX - 1; i++) {
-        const k = IX(i, j);
-        v[k] -= BETA * T[k] * DT;
-        u[k] *= DAMP; v[k] *= DAMP;
-      }
-
+  function sample(fld, x, y) {
+    if (x < 0.5) x = 0.5; if (x > NX - 1.5) x = NX - 1.5;
+    if (y < 0.5) y = 0.5; if (y > NY - 1.5) y = NY - 1.5;
+    var i = Math.floor(x), j = Math.floor(y), s = x - i, t = y - j;
+    var a0 = fld[IX(i, j)], a1 = fld[IX(i + 1, j)];
+    var b0 = fld[IX(i, j + 1)], b1 = fld[IX(i + 1, j + 1)];
+    return (a0 * (1 - s) + a1 * s) * (1 - t) + (b0 * (1 - s) + b1 * s) * t;
+  }
+  function diffuse(nu) {
+    if (nu <= 0) return;
+    var a = nu * 6, c = 1 / (1 + 4 * a);
+    for (var n = 0; n < 6; n++) {
       u0.set(u); v0.set(v);
-      advect(u0, u, ADV);
-      advect(v0, v, ADV);
-
-      snap();
-      diffuse(this.state.visc ?? 0.12);
-
-      project();
-
-      T0.set(T);
-      advect(T0, T, ADV);
-      // diffusion through the interior, plus slow relaxation back to ambient
-      T0.set(T);
-      for (let j = 1; j < NY - 1; j++) for (let i = 1; i < NX - 1; i++) {
-        const k = IX(i, j);
-        T[k] = (T0[k] * 0.9 + (T0[k - 1] + T0[k + 1] + T0[IX(i, j - 1)] + T0[IX(i, j + 1)]) * 0.025) * TDECAY;
+      for (var j = 1; j < NY - 1; j++) for (var i = 1; i < NX - 1; i++) {
+        var k = IX(i, j);
+        u[k] = (us[k] + a * (u0[k - 1] + u0[k + 1] + u0[IX(i, j - 1)] + u0[IX(i, j + 1)])) * c;
+        v[k] = (vs[k] + a * (v0[k - 1] + v0[k + 1] + v0[IX(i, j - 1)] + v0[IX(i, j + 1)])) * c;
       }
-
-      ctx.fillStyle = 'rgba(7,8,11,0.055)';
-      ctx.fillRect(ox, oy, innerW, innerH);
-
-      for (const pt of parts) {
-        const uu = sample(u, pt.x, pt.y), vv = sample(v, pt.x, pt.y);
-        pt.x += uu * DT * 9; pt.y += vv * DT * 9;
-        pt.life -= 1;
-        if (pt.x < 1) pt.x = 1; if (pt.x > NX - 2) pt.x = NX - 2;
-        if (pt.y < 1) pt.y = 1; if (pt.y > NY - 2) pt.y = NY - 2;
-        if (pt.life < 0) {
-          pt.x = 1 + Math.random() * (NX - 3);
-          pt.y = 1 + Math.random() * (NY - 3);
-          pt.life = 240 + Math.random() * 560;
-        }
-        const t = sample(T, pt.x, pt.y);
-        const k = Math.min(1, Math.abs(t) * 2.1);
-        let r, g, b;
-        if (t >= 0) { r = 150 + 105 * k; g = 168 - 30 * k; b = 178 - 87 * k; }
-        else { r = 150 - 71 * k; g = 168 + 11 * k; b = 178 + 77 * k; }
-        const speed = Math.min(1, Math.hypot(uu, vv) / 9);
-        ctx.fillStyle = 'rgba(' + (r | 0) + ',' + (g | 0) + ',' + (b | 0) + ',' + (0.45 + k * 0.45 + speed * 0.2) + ')';
-        const s = 1.7 + k * 1.4;
-        ctx.fillRect(ox + pt.x * cell, oy + pt.y * cell, s, s);
+    }
+  }
+  function advect(src, dst, dt) {
+    for (var j = 1; j < NY - 1; j++) for (var i = 1; i < NX - 1; i++) {
+      var k = IX(i, j);
+      dst[k] = sample(src, i - u[k] * dt, j - v[k] * dt);
+    }
+  }
+  function project() {
+    var i, j, n;
+    for (j = 1; j < NY - 1; j++) for (i = 1; i < NX - 1; i++) {
+      div[IX(i, j)] = -0.5 * (u[IX(i + 1, j)] - u[IX(i - 1, j)] + v[IX(i, j + 1)] - v[IX(i, j - 1)]);
+      p[IX(i, j)] = 0;
+    }
+    for (n = 0; n < ITER; n++) {
+      for (j = 1; j < NY - 1; j++) for (i = 1; i < NX - 1; i++) {
+        p[IX(i, j)] = (div[IX(i, j)] + p[IX(i - 1, j)] + p[IX(i + 1, j)] + p[IX(i, j - 1)] + p[IX(i, j + 1)]) * 0.25;
       }
-
-      // clear the band outside the vessel so nothing reads as escaping it
-      ctx.fillStyle = '#07080B';
-      ctx.fillRect(0, 0, w, oy);
-      ctx.fillRect(0, oy + innerH, w, h - oy - innerH);
-      ctx.fillRect(0, oy, ox, innerH);
-      ctx.fillRect(ox + innerW, oy, w - ox - innerW, innerH);
-
-      ctx.strokeStyle = 'rgba(233,238,241,0.3)';
-      ctx.lineWidth = 1;
-      ctx.strokeRect(ox + 0.5, oy + 0.5, innerW - 1, innerH - 1);
-      ctx.strokeStyle = 'rgba(233,238,241,0.5)';
-      const tick = Math.min(16, innerW * 0.03);
-      const corners = [[ox, oy, 1, 1], [ox + innerW, oy, -1, 1], [ox, oy + innerH, 1, -1], [ox + innerW, oy + innerH, -1, -1]];
-      for (const [cx, cy, sx, sy] of corners) {
-        ctx.beginPath();
-        ctx.moveTo(cx + 0.5 + sx * tick, cy + 0.5);
-        ctx.lineTo(cx + 0.5, cy + 0.5);
-        ctx.lineTo(cx + 0.5, cy + 0.5 + sy * tick);
-        ctx.stroke();
-      }
-
-      this._raf = requestAnimationFrame(step);
-    };
-    this._raf = requestAnimationFrame(step);
+    }
+    for (j = 1; j < NY - 1; j++) for (i = 1; i < NX - 1; i++) {
+      u[IX(i, j)] -= 0.5 * (p[IX(i + 1, j)] - p[IX(i - 1, j)]);
+      v[IX(i, j)] -= 0.5 * (p[IX(i, j + 1)] - p[IX(i, j - 1)]);
+    }
+    // Free-slip vessel: the wall blocks flow through it but not along it.
+    for (j = 0; j < NY; j++) {
+      u[IX(0, j)] = 0; v[IX(0, j)] = v[IX(1, j)];
+      u[IX(NX - 1, j)] = 0; v[IX(NX - 1, j)] = v[IX(NX - 2, j)];
+    }
+    for (i = 0; i < NX; i++) {
+      v[IX(i, 0)] = 0; u[IX(i, 0)] = u[IX(i, 1)];
+      v[IX(i, NY - 1)] = 0; u[IX(i, NY - 1)] = u[IX(i, NY - 2)];
+    }
+  }
+  function brush(cx, cy, amount, radius) {
+    var r2 = radius * radius;
+    var i0 = Math.max(1, Math.floor(cx - radius)), i1 = Math.min(NX - 2, Math.ceil(cx + radius));
+    var j0 = Math.max(1, Math.floor(cy - radius)), j1 = Math.min(NY - 2, Math.ceil(cy + radius));
+    for (var j = j0; j <= j1; j++) for (var i = i0; i <= i1; i++) {
+      var d2 = (i - cx) * (i - cx) + (j - cy) * (j - cy);
+      if (d2 > r2) continue;
+      var k = IX(i, j);
+      T[k] = Math.max(-1, Math.min(1, T[k] + amount * (1 - d2 / r2)));
+    }
+  }
+  // The vessel starts isothermal: only a faint large-scale stirring that never
+  // fully dies out. All structure comes from heat or cold the visitor adds.
+  function stir() {
+    for (var j = 1; j < NY - 1; j++) for (var i = 1; i < NX - 1; i++) {
+      var k = IX(i, j), sx = i / NX, sy = j / NY;
+      u[k] += Math.sin(sy * 6.1 + tm * 0.05) * Math.cos(sx * 4.3 - tm * 0.03) * 0.0011;
+      v[k] += Math.cos(sx * 5.2 - tm * 0.04) * Math.sin(sy * 4.7 + tm * 0.035) * 0.0009;
+    }
   }
 
-  renderVals() {
-    const roles = this.state.roles.map(r => {
-      // an entry can pull a single figure alongside its paragraph
-      const side = (r.figures || []).find(fg => fg.side && fg.photo);
-      const rest = (r.figures || []).filter(fg => fg !== side);
-      return {
-      ...r,
-      role: (this.state.narrow && r.roleShort) ? r.roleShort : r.role,
-      metaBasis: this.state.narrow ? '100%' : '110px',
-      metaDir: this.state.narrow ? 'row' : 'column',
-      metaGap: this.state.narrow ? '14px' : '10px',
-      hasProjects: r.projects && r.projects.length ? true : false,
-      hasFigures: this.props.showFigures === false ? false : (r.figures && r.figures.length ? true : false),
+  function step() {
+    var i, j, k;
+    tm += DT;
+    var src = state.src;
+    if (ptr.pulse > 0 && Math.abs(src) > 0.04) {
+      brush(ptr.x, ptr.y, src * 0.18, 5);
+      ptr.pulse -= 1;
+    }
+    if (ptr.inside && Math.abs(src) > 0.04) {
+      brush(ptr.x, ptr.y, src * 0.09, ptr.touch ? 3.8 : 3.4);
+      var dx = ptr.x - ptr.px, dy = ptr.y - ptr.py;
+      if (Math.abs(dx) + Math.abs(dy) < 20) {
+        i = Math.max(1, Math.min(NX - 2, Math.round(ptr.x)));
+        j = Math.max(1, Math.min(NY - 2, Math.round(ptr.y)));
+        u[IX(i, j)] += dx * 0.12; v[IX(i, j)] += dy * 0.12;
+      }
+      ptr.px = ptr.x; ptr.py = ptr.y;
+    }
+    stir();
+    for (j = 1; j < NY - 1; j++) for (i = 1; i < NX - 1; i++) {
+      k = IX(i, j);
+      v[k] -= BETA * T[k] * DT;
+      u[k] *= DAMP; v[k] *= DAMP;
+    }
+    u0.set(u); v0.set(v);
+    advect(u0, u, ADV);
+    advect(v0, v, ADV);
+    us.set(u); vs.set(v);
+    diffuse(state.visc);
+    project();
+    T0.set(T);
+    advect(T0, T, ADV);
+    T0.set(T);
+    for (j = 1; j < NY - 1; j++) for (i = 1; i < NX - 1; i++) {
+      k = IX(i, j);
+      T[k] = (T0[k] * 0.9 + (T0[k - 1] + T0[k + 1] + T0[IX(i, j - 1)] + T0[IX(i, j + 1)]) * 0.025) * TDECAY;
+    }
 
-      hasFiguresRight: !!side,
-      rightBg: side && side.photo ? 'url("' + side.photo + '")' : undefined, rightAlt: side && side.alt,
-      rightCap: side && side.cap, rightRatio: (side && side.ratio) || '3/4',
-      rightW: (side && side.w) || '190px',
-      figures: rest.map(fg => ({ ...fg, isVideo: !!fg.video, isPhoto: !!fg.photo, bgPhoto: fg.photo ? 'url("' + fg.photo + '")' : undefined, isSlot: !fg.video && !fg.photo, maxW: fg.w || '300px' })),
-    };
-    }).map(r => ({ ...r, hasFigures: r.hasFigures && r.figures.length > 0 }));
-    const n = this.state.narrow;
-    const src = this.state.src ?? 1;
-    const mag = Math.abs(src);
-    const srcLabel = mag <= 0.04 ? 'Off' : (src > 0 ? 'Heat' : 'Cold');
-    const srcColor = mag <= 0.04 ? '#4E4C41' : (src > 0 ? '#9C3810' : '#0A58C7');
-    const viscPct = Math.round(((this.state.visc ?? 0.12) / 0.4) * 100);
-    return {
-      roles,
-      pubs: this.state.pubs.map(p => ({ ...p, href: p.href || undefined, target: p.href ? '_blank' : undefined })),
-      rootRef: this.rootRef,
-      canvasRef: this.canvasRef,
-      hintOpacity: this.state.touched ? 0 : 1,
-      hintText: this.state.isTouch ? 'Tap the fluid to add heat' : 'Drag across the fluid to add heat',
-      capText: n ? 'An illustration of buoyancy-driven flow.' : 'An illustration of buoyancy-driven flow in a closed vessel. Not research data.',
-      capOrder: 1,
-      capPad: '0px',
-      metaDir: n ? 'row' : 'column',
-      metaGap: n ? '14px' : '10px',
-      metaBasis: n ? '100%' : '110px',
-      showProjLabel: true,
-      pubPadY: n ? 'clamp(30px,5vh,44px)' : 'clamp(56px,11vh,110px)',
-      contactPadTop: n ? 'clamp(34px,6vh,60px)' : 'clamp(60px,13vh,140px)',
-      navBg: this.state.scrolled ? 'rgba(10,88,199,.95)' : 'rgba(241,239,233,0)',
-      navInk: this.state.scrolled ? '#EAF2FC' : '#17160F',
-      navLink: this.state.scrolled ? '#CFE0F6' : '#2A2820',
-      navRule: this.state.scrolled ? 'rgba(7,63,145,.3)' : 'rgba(23,22,15,0)',
-      videoRef: el => { if (el && el.paused) el.play().catch(() => {}); },
-      src, srcLabel, srcColor,
-      viscLabel: viscPct <= 20 ? 'Like water' : (viscPct >= 65 ? 'Like syrup' : 'Moderate'),
-      onSrc: e => this.setState({ src: parseFloat(e.target.value) }),
-      visc: this.state.visc ?? 0.12,
-      onVisc: e => this.setState({ visc: parseFloat(e.target.value) }),
-    };
+    ctx.fillStyle = 'rgba(7,8,11,0.055)';
+    ctx.fillRect(ox, oy, innerW, innerH);
+
+    for (var n = 0; n < parts.length; n++) {
+      var pt = parts[n];
+      var uu = sample(u, pt.x, pt.y), vv = sample(v, pt.x, pt.y);
+      pt.x += uu * DT * 9; pt.y += vv * DT * 9;
+      pt.life -= 1;
+      if (pt.x < 1) pt.x = 1; if (pt.x > NX - 2) pt.x = NX - 2;
+      if (pt.y < 1) pt.y = 1; if (pt.y > NY - 2) pt.y = NY - 2;
+      if (pt.life < 0) {
+        pt.x = 1 + Math.random() * (NX - 3);
+        pt.y = 1 + Math.random() * (NY - 3);
+        pt.life = 240 + Math.random() * 560;
+      }
+      var t = sample(T, pt.x, pt.y);
+      var kk = Math.min(1, Math.abs(t) * 2.1);
+      var r, g, b;
+      if (t >= 0) { r = 150 + 105 * kk; g = 168 - 30 * kk; b = 178 - 87 * kk; }
+      else { r = 150 - 71 * kk; g = 168 + 11 * kk; b = 178 + 77 * kk; }
+      var speed = Math.min(1, Math.hypot(uu, vv) / 9);
+      ctx.fillStyle = 'rgba(' + (r | 0) + ',' + (g | 0) + ',' + (b | 0) + ',' + (0.45 + kk * 0.45 + speed * 0.2) + ')';
+      var s = 1.7 + kk * 1.4;
+      ctx.fillRect(ox + pt.x * cell, oy + pt.y * cell, s, s);
+    }
+
+    // clear the band outside the vessel so nothing reads as escaping it
+    ctx.fillStyle = '#07080B';
+    ctx.fillRect(0, 0, w, oy);
+    ctx.fillRect(0, oy + innerH, w, h - oy - innerH);
+    ctx.fillRect(0, oy, ox, innerH);
+    ctx.fillRect(ox + innerW, oy, w - ox - innerW, innerH);
+
+    ctx.strokeStyle = 'rgba(233,238,241,0.3)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(ox + 0.5, oy + 0.5, innerW - 1, innerH - 1);
+    ctx.strokeStyle = 'rgba(233,238,241,0.5)';
+    var tick = Math.min(16, innerW * 0.03);
+    var corners = [[ox, oy, 1, 1], [ox + innerW, oy, -1, 1], [ox, oy + innerH, 1, -1], [ox + innerW, oy + innerH, -1, -1]];
+    for (var c = 0; c < corners.length; c++) {
+      var cx = corners[c][0], cy = corners[c][1], sx = corners[c][2], sy = corners[c][3];
+      ctx.beginPath();
+      ctx.moveTo(cx + 0.5 + sx * tick, cy + 0.5);
+      ctx.lineTo(cx + 0.5, cy + 0.5);
+      ctx.lineTo(cx + 0.5, cy + 0.5 + sy * tick);
+      ctx.stroke();
+    }
   }
-}
 
+  // With Reduce Motion on, the field sits still until the visitor touches a
+  // control or the vessel, then runs for a few seconds and settles again.
+  function loop(now) {
+    if (!isReduced() || now < activeUntil) step();
+    requestAnimationFrame(loop);
+  }
+  requestAnimationFrame(loop);
+})();
 </script>
 </body>
 </html>
